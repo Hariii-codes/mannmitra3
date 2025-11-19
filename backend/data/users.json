@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "1148ae1189cc44f752a7ec2d",
+    "anonymousId": "fec4d80be3487a7a8e5ad8db",
+    "displayName": "KindMeadow5561",
+    "avatar": null,
+    "preferredLanguage": "en",
+    "ageGroup": null,
+    "region": null,
+    "deviceId": "guest_dad969bbaccdbf04",
+    "fcmToken": null,
+    "preferences": {
+      "notifications": false,
+      "soundEnabled": true,
+      "darkMode": false,
+      "fontSize": "medium"
+    },
+    "currentMood": "neutral",
+    "lastMoodUpdate": "2025-11-19T07:44:40.943Z",
+    "circles": [],
+    "crisisFlags": {
+      "isAtRisk": false,
+      "lastCrisisAlert": null,
+      "escalationCount": 0
+    },
+    "lastActiveAt": "2025-11-19T07:44:40.943Z",
+    "totalSessions": 0,
+    "isActive": true,
+    "isOnline": false,
+    "consentGiven": true,
+    "termsAccepted": "2025-11-19T07:44:40.943Z",
+    "privacyAccepted": "2025-11-19T07:44:40.943Z",
+    "isDeleted": false,
+    "deletedAt": null,
+    "createdAt": "2025-11-19T07:44:40.943Z",
+    "updatedAt": "2025-11-19T07:44:40.944Z"
+  }
+]

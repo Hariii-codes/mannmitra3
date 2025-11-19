@@ -1,0 +1,24 @@
+{
+  "name": "mannmitra",
+  "version": "1.0.0",
+  "description": "MannMitra - Emotional Support Platform for India",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "keywords": ["mental-health", "emotional-support", "ai", "chatbot", "therapy"],
+  "author": "MannMitra Team",
+  "license": "MIT"
+}

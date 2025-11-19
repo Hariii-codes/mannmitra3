@@ -1,0 +1,8 @@
+/* Additional global styles if needed */
+.bg-gradient-smooth {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.bg-gradient-mood {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+}
