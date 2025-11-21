@@ -65,14 +65,14 @@ app.get('/health', (req, res) => {
 });
 
 // API Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/chat', chatRoutes);
-app.use('/api/mood', moodRoutes);
-app.use('/api/circles', circleRoutes);
-app.use('/api/ai', aiRoutes);
-app.use('/api/escalation', escalationRoutes);
-app.use('/api/therapist', therapistRoutes);
+// app.use('/api/auth', authRoutes);
+// app.use('/api/users', userRoutes);
+// app.use('/api/chat', chatRoutes);
+// app.use('/api/mood', moodRoutes);
+// app.use('/api/circles', circleRoutes);
+// app.use('/api/ai', aiRoutes);
+// app.use('/api/escalation', escalationRoutes);
+// app.use('/api/therapist', therapistRoutes);
 
 // Socket.IO handling
 socketHandler(io);

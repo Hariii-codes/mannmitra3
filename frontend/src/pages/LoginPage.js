@@ -68,7 +68,12 @@ const LoginPage = () => {
     setIsLoading(true);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/auth/register`, {
+      console.log('🔗 Making registration request...');
+      const apiUrl = `${process.env.REACT_APP_API_URL || 'http://localhost:5003/api'}/auth/register`;
+      console.log('🌐 Full URL:', apiUrl);
+      console.log('📤 Form data:', formData);
+
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -86,8 +91,9 @@ const LoginPage = () => {
         toast.error(data.message || 'Registration failed');
       }
     } catch (error) {
-      console.error('Registration error:', error);
-      toast.error('Network error. Please try again.');
+      console.error('❌ Registration error:', error);
+      console.error('❌ Error details:', error.message);
+      toast.error(`Network error: ${error.message}`);
     } finally {
       setIsLoading(false);
     }

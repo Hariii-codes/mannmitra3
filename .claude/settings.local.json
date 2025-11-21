@@ -17,7 +17,12 @@
       "Bash(lsof:*)",
       "Bash(tasklist:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "Bash(taskkill:*)",
+      "Bash(git remote set-url:*)"
     ],
     "deny": [],
     "ask": []

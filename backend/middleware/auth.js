@@ -308,8 +308,6 @@ const crisisMode = (req, res, next) => {
 
 module.exports = {
   authenticateAnonymous,
-  verifyCircleMember,
-  verifyChatParticipant,
   optionalAuth,
   verifyDevice,
   anonymousRateLimit,

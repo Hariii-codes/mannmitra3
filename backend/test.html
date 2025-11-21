@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>API Test Page</h1>
+    <button onclick="testRegister()">Test Registration</button>
+    <div id="result"></div>
+
+    <script>
+    async function testRegister() {
+        const resultDiv = document.getElementById('result');
+
+        try {
+            console.log('Testing API call...');
+
+            const response = await fetch('http://localhost:5003/api/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    consentGiven: true,
+                    preferredLanguage: 'en',
+                    ageGroup: '25-34'
+                })
+            });
+
+            console.log('Response status:', response.status);
+            console.log('Response headers:', response.headers);
+
+            const data = await response.json();
+            console.log('Response data:', data);
+
+            resultDiv.innerHTML = `
+                <h3>Success!</h3>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+
+        } catch (error) {
+            console.error('Error:', error);
+            resultDiv.innerHTML = `
+                <h3>Error!</h3>
+                <p>${error.message}</p>
+            `;
+        }
+    }
+    </script>
+</body>
+</html>
