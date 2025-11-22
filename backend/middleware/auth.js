@@ -1,5 +1,5 @@
 const jwt = require('jsonwebtoken');
-const User = require('../models/User');
+const { User } = require('../models');
 
 // Anonymous authentication middleware
 const authenticateAnonymous = async (req, res, next) => {
@@ -21,9 +21,11 @@ const authenticateAnonymous = async (req, res, next) => {
 
     // Find user by anonymous ID
     const user = await User.findOne({
-      anonymousId: decoded.anonymousId,
-      isActive: true,
-      isDeleted: { $ne: true }
+      where: {
+        anonymousId: decoded.anonymousId,
+        isActive: true,
+        isDeleted: false
+      }
     });
 
     if (!user) {
@@ -140,9 +142,11 @@ const optionalAuth = async (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     const user = await User.findOne({
-      anonymousId: decoded.anonymousId,
-      isActive: true,
-      isDeleted: { $ne: true }
+      where: {
+        anonymousId: decoded.anonymousId,
+        isActive: true,
+        isDeleted: false
+      }
     });
 
     if (user) {
@@ -175,9 +179,11 @@ const verifyDevice = async (req, res, next) => {
 
     // Check if device exists and is not blocked
     const user = await User.findOne({
-      deviceId: deviceId,
-      isActive: true,
-      isDeleted: { $ne: true }
+      where: {
+        deviceId: deviceId,
+        isActive: true,
+        isDeleted: false
+      }
     });
 
     if (!user) {

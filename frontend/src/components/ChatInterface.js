@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
 import socketService from '../services/socket';
+import VoiceChatButton from './VoiceChatButton';
+import { useSpeech } from '../hooks/useSpeech';
+import { formatTextForSpeech, getOptimalSpeechSettings, getEmpatheticVoice } from '../utils/speechUtils';
 
 const ChatInterface = ({ chatId, onBack, chatType = 'ai-support' }) => {
   const [messages, setMessages] = useState([]);
@@ -8,7 +11,10 @@ const ChatInterface = ({ chatId, onBack, chatType = 'ai-support' }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [typingUsers, setTypingUsers] = useState(new Set());
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
   const messagesEndRef = useRef(null);
+
+  const { speak, stopSpeaking } = useSpeech();
 
   useEffect(() => {
     if (chatId) {
@@ -45,10 +51,17 @@ const ChatInterface = ({ chatId, onBack, chatType = 'ai-support' }) => {
 
   const setupSocketListeners = () => {
     socketService.onMessage((data) => {
-      setMessages(prev => [...prev, {
+      const newMessage = {
         ...data,
         timestamp: new Date(data.timestamp)
-      }]);
+      };
+
+      setMessages(prev => [...prev, newMessage]);
+
+      // Speak AI responses if voice is enabled
+      if (voiceEnabled && data.senderType === 'ai' && data.content) {
+        speakAIResponse(data.content);
+      }
     });
 
     socketService.onUserTyping(({ userId, isTyping: typing }) => {
@@ -71,6 +84,43 @@ const ChatInterface = ({ chatId, onBack, chatType = 'ai-support' }) => {
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const speakAIResponse = async (text) => {
+    if (!voiceEnabled || !text) return;
+
+    try {
+      const formattedText = formatTextForSpeech(text);
+      const speechSettings = getOptimalSpeechSettings(text);
+      const empatheticVoice = await getEmpatheticVoice('en');
+
+      speak(formattedText, {
+        ...speechSettings,
+        voice: empatheticVoice
+      });
+    } catch (error) {
+      console.error('Error speaking AI response:', error);
+    }
+  };
+
+  const handleVoiceTranscript = (transcript, useDirectly = false) => {
+    if (useDirectly) {
+      setMessage(transcript);
+      // Auto-send if used directly
+      setTimeout(() => {
+        const syntheticEvent = { preventDefault: () => {} };
+        handleSendMessage(syntheticEvent);
+      }, 100);
+    } else {
+      setMessage(transcript);
+    }
+  };
+
+  const handleVoiceToggle = (enabled) => {
+    setVoiceEnabled(enabled);
+    if (!enabled) {
+      stopSpeaking();
+    }
   };
 
   const handleSendMessage = async (e) => {
@@ -278,7 +328,12 @@ const ChatInterface = ({ chatId, onBack, chatType = 'ai-support' }) => {
 
       {/* Input */}
       <div className="border-t border-gray-200 p-4">
-        <form onSubmit={handleSendMessage} className="flex space-x-2">
+        <form onSubmit={handleSendMessage} className="flex items-center space-x-2">
+          <VoiceChatButton
+            onTranscript={handleVoiceTranscript}
+            onVoiceToggle={handleVoiceToggle}
+            isEnabled={!isLoading}
+          />
           <input
             type="text"
             value={message}

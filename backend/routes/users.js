@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { authenticateAnonymous } = require('../middleware/auth');
-const User = require('../models/User');
+const { User } = require('../models');
 
 // GET /api/users/profile - Get user profile
 router.get('/profile', authenticateAnonymous, async (req, res) => {
@@ -55,7 +55,7 @@ router.put('/profile', authenticateAnonymous, async (req, res) => {
 // GET /api/users/online - Get online users count
 router.get('/online', async (req, res) => {
   try {
-    const onlineCount = await User.countDocuments({ isOnline: true, isActive: true });
+    const onlineCount = await User.count({ where: { isOnline: true, isActive: true } });
 
     res.status(200).json({
       success: true,

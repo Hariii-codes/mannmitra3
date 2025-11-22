@@ -18,7 +18,9 @@ const moodRoutes = require('./routes/mood');
 const circleRoutes = require('./routes/circles');
 const aiRoutes = require('./routes/ai');
 const escalationRoutes = require('./routes/escalation');
-const therapistRoutes = require('./routes/therapist');
+const therapistRoutes = require('./routes/therapists');
+const storiesRoutes = require('./routes/stories');
+const hotlinesRoutes = require('./routes/hotlines');
 
 const socketHandler = require('./utils/socketHandler');
 
@@ -26,7 +28,11 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    origin: [
+      process.env.FRONTEND_URL || "http://localhost:3000",
+      "http://localhost:3001",
+      "http://localhost:3002"
+    ],
     methods: ["GET", "POST"],
     credentials: true
   }
@@ -47,7 +53,11 @@ app.use(compression());
 app.use(morgan('combined'));
 app.use(limiter);
 app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
+  origin: [
+    process.env.FRONTEND_URL || "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002"
+  ],
   credentials: true
 }));
 app.use(express.json({ limit: '10mb' }));
@@ -65,14 +75,17 @@ app.get('/health', (req, res) => {
 });
 
 // API Routes
-// app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
-// app.use('/api/chat', chatRoutes);
-// app.use('/api/mood', moodRoutes);
-// app.use('/api/circles', circleRoutes);
-// app.use('/api/ai', aiRoutes);
-// app.use('/api/escalation', escalationRoutes);
-// app.use('/api/therapist', therapistRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/chat', chatRoutes);
+app.use('/api/mood', moodRoutes);
+app.use('/api/circles', circleRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/escalation', escalationRoutes);
+app.use('/api/therapist', therapistRoutes);
+app.use('/api/therapists', therapistRoutes);
+app.use('/api/stories', storiesRoutes);
+app.use('/api/hotlines', hotlinesRoutes);
 
 // Socket.IO handling
 socketHandler(io);

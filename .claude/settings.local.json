@@ -22,7 +22,19 @@
       "Bash(git branch:*)",
       "Bash(git push:*)",
       "Bash(taskkill:*)",
-      "Bash(git remote set-url:*)"
+      "Bash(git remote set-url:*)",
+      "Bash(PORT=3002 npm start:*)",
+      "Bash(for:*)",
+      "Bash(do echo:*)",
+      "Bash(done:*)",
+      "Bash(timeout:*)",
+      "Bash(echo:*)",
+      "Bash(PORT=5003 node:*)",
+      "Bash(PORT=3003 npm start:*)",
+      "Bash(PORT=3004 npm start:*)",
+      "Bash(move:*)",
+      "Bash(ren:*)",
+      "Bash(set:*)"
     ],
     "deny": [],
     "ask": []

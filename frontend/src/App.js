@@ -6,10 +6,9 @@ import { motion } from 'framer-motion';
 
 // Components
 import Navbar from './components/Navbar';
-import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import MoodPage from './pages/MoodPage';
-import ChatPage from './pages/ChatPage';
+import ChatbotPage from './pages/ChatbotPage';
 import CirclesPage from './pages/CirclesPage';
 import HelpPage from './pages/HelpPage';
 import ProfilePage from './pages/ProfilePage';
@@ -63,7 +62,7 @@ function App() {
             <Routes>
               <Route
                 path="/"
-                element={user ? <HomePage /> : <Navigate to="/login" />}
+                element={<ChatbotPage />}
               />
               <Route
                 path="/login"
@@ -75,7 +74,7 @@ function App() {
               />
               <Route
                 path="/chat"
-                element={user ? <ChatPage /> : <Navigate to="/login" />}
+                element={<ChatbotPage />}
               />
               <Route
                 path="/circles"

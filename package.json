@@ -18,7 +18,16 @@
   "devDependencies": {
     "concurrently": "^7.6.0"
   },
-  "keywords": ["mental-health", "emotional-support", "ai", "chatbot", "therapy"],
+  "keywords": [
+    "mental-health",
+    "emotional-support",
+    "ai",
+    "chatbot",
+    "therapy"
+  ],
   "author": "MannMitra Team",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "ajv": "^8.17.1"
+  }
 }

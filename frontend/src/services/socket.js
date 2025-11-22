@@ -11,7 +11,7 @@ class SocketService {
       this.socket.disconnect();
     }
 
-    const serverUrl = process.env.REACT_APP_SOCKET_URL || 'http://localhost:5005';
+    const serverUrl = process.env.REACT_APP_SOCKET_URL || 'http://localhost:5003';
 
     this.socket = io(serverUrl, {
       auth: {

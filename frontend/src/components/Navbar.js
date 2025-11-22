@@ -3,13 +3,13 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import {
   HomeIcon,
-  ChatBubbleLeftRightIcon,
   FaceSmileIcon,
   UserGroupIcon,
   Cog6ToothIcon,
   ArrowRightOnRectangleIcon,
   HeartIcon,
-  ExclamationTriangleIcon
+  ExclamationTriangleIcon,
+  MicrophoneIcon
 } from '@heroicons/react/24/outline';
 
 const Navbar = () => {
@@ -73,8 +73,8 @@ const Navbar = () => {
                     : 'text-gray-600 hover:text-primary-600 hover:bg-gray-50'
                 }`}
               >
-                <ChatBubbleLeftRightIcon className="w-4 h-4" />
-                <span>Chat</span>
+                <MicrophoneIcon className="w-4 h-4" />
+                <span>Voice Chat</span>
               </Link>
 
               <Link

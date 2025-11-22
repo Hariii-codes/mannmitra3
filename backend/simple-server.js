@@ -2,7 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const { createServer } = require('http');
 const { Server } = require('socket.io');
-const MannMitraAI = require('./services/mannmitra-ai');
+const MannMitraAI = require('./services/mannmitra-ai'); // Updated CORS config v2
+const aiRoutes = require('./routes/ai');
 
 // Load environment variables
 require('dotenv').config();
@@ -11,7 +12,7 @@ const app = express();
 const server = createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000",
+    origin: process.env.FRONTEND_URL || "http://localhost:3000",
     methods: ["GET", "POST"],
     credentials: true
   }
@@ -19,7 +20,7 @@ const io = new Server(server, {
 
 // Basic middleware
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: process.env.FRONTEND_URL || "http://localhost:3000",
   credentials: true
 }));
 app.use(express.json());
@@ -29,6 +30,9 @@ app.use((req, res, next) => {
   console.log(`📥 ${req.method} ${req.path} - ${new Date().toISOString()}`);
   next();
 });
+
+// AI Routes
+app.use('/api/ai', aiRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {
